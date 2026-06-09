@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* Configure Tailwind v4 to toggle dark mode via the .dark class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #fdfbf7; /* Clean ivory white for light theme */
+  --foreground: #001219; /* ocean-1 for light theme text */
+}
+
+.dark {
+  --background: #001219; /* ocean-1 midnight teal for dark theme */
+  --foreground: #cad2c5; /* sage-1 light cream-sage for dark theme text */
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* User Oceanic Palette */
+  --color-ocean-1: #001219;
+  --color-ocean-2: #005f73;
+  --color-ocean-3: #0a9396;
+  --color-ocean-4: #94d2bd;
+  --color-ocean-5: #e9d8a6;
+  --color-ocean-6: #ee9b00;
+  --color-ocean-7: #ca6702;
+  --color-ocean-8: #bb3e03;
+  --color-ocean-9: #ae2012;
+  --color-ocean-10: #9b2226;
+
+  /* User Sage Green Palette for Dark Theme */
+  --color-sage-1: #cad2c5;
+  --color-sage-2: #84a98c;
+  --color-sage-3: #52796f;
+  --color-sage-4: #354f52;
+  --color-sage-5: #2f3e46;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
